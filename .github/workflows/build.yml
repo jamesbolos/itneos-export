@@ -8,13 +8,10 @@ on:
 
 jobs:
   build:
-
     strategy:
       fail-fast: false
-
       matrix:
         include:
-
           - os: windows-latest
             artifact_name: windows-build
             executable_name: itneos-export.exe
@@ -30,7 +27,6 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -45,7 +41,9 @@ jobs:
           pip install .
           pip install pyinstaller
 
-      - name: Build executable
+      - name: Build executable Windows
+        if: runner.os == 'Windows'
+        shell: cmd
         run: |
           pyinstaller ^
             --clean ^
@@ -53,10 +51,10 @@ jobs:
             --name itneos-export ^
             --paths src ^
             src/itneos_export/main.py
-        shell: cmd
 
-      - name: Build executable Linux/Mac
+      - name: Build executable Linux/macOS
         if: runner.os != 'Windows'
+        shell: bash
         run: |
           pyinstaller \
             --clean \
@@ -66,9 +64,9 @@ jobs:
             src/itneos_export/main.py
 
       - name: Verify dist folder
-        run: |
-          ls dist
         shell: bash
+        run: |
+          ls -la dist
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
