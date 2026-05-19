@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itneos-export"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "boto3",
+    "pandas"
+]
+
+[project.scripts]
+itneos-export = "itneos_export.main:main"

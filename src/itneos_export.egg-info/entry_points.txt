@@ -1,0 +1,2 @@
+[console_scripts]
+itneos-export = itneos_export.main:main

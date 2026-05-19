@@ -1,0 +1,10 @@
+dist/
+build/
+*.spec
+input_csvs/
+output_csvs/
+*.zip
+*.csv
+.venv/
+__pycache__/
+*.pyc
